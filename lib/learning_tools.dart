@@ -9,7 +9,7 @@ const Color taleemiTeal = Color(0xFF21A99A);
 class TaleemiVoice {
   static final FlutterTts _tts = FlutterTts();
   static Future<void> speak(String text) async {
-    await _tts.setLanguage('ar-IQ');
+    await _tts.setLanguage('ar');
     await _tts.setSpeechRate(0.38);
     await _tts.setPitch(1.05);
     await _tts.speak(text);
@@ -46,8 +46,8 @@ class _DrawingPracticePageState extends State<DrawingPracticePage> {
       Expanded(child: Container(
         margin: const EdgeInsets.all(14), decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(22), border: Border.all(color: taleemiTeal, width: 2)),
         child: GestureDetector(
-          onPanUpdate: (d) { final box = context.findRenderObject() as RenderBox; setState(() => points.add(box.globalToLocal(d.globalPosition))); },
-          onPanEnd: (_) => points.add(null),
+          onPanUpdate: (d) { setState(() => points.add(d.localPosition)); },
+          onPanEnd: (_) => setState(() => points.add(null)),
           child: CustomPaint(painter: _DrawingPainter(points), size: Size.infinite),
         ),
       )),
