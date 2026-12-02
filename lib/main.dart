@@ -127,7 +127,7 @@ class _LearningShellState extends State<LearningShell> {
   }
   Future<void> resetProgress() async {
     final ok=await showDialog<bool>(context:context,builder:(ctx)=>AlertDialog(title:const Text('إعادة ضبط التقدم؟'),content:const Text('سيتم حذف النجوم والدروس المنجزة من هذا الجهاز.'),actions:[TextButton(onPressed:()=>Navigator.pop(ctx,false),child:const Text('إلغاء')),FilledButton(onPressed:()=>Navigator.pop(ctx,true),child:const Text('إعادة الضبط'))]));
-    if(ok==true){final p=await SharedPreferences.getInstance();await p.remove('done');await p.setInt('stars',0);setState(()=>{done.clear(),stars=0,completed=0});}
+    if(ok==true){final p=await SharedPreferences.getInstance();await p.remove('done');await p.setInt('stars',0);setState(() { done.clear(); stars=0; completed=0; });}
   }
 }
 
