@@ -80,7 +80,7 @@ class CurriculumPage extends StatelessWidget {
           subtitle: Text(book.edition),
           children: book.units.map((unit) => ExpansionTile(
             title: Text(unit.title),
-            subtitle: Text('صفحات ${unit.firstPage}–${unit.lastPage} • ${unit.items.length} موضوعاً'),
+            subtitle: Text('${unit.items.length} موضوعاً'),
             children: unit.items.map((item) => ListTile(
               title: Text(item.title),
               subtitle: Text('صفحة ${item.page}'),
