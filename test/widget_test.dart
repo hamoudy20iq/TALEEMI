@@ -1,3 +1,4 @@
+import 'dart:ui' show Size;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:taleemi/main.dart';
@@ -7,8 +8,8 @@ void main() {
 
   testWidgets('Taleemi home and subjects screens render', (tester) async {
     SharedPreferences.setMockInitialValues({});
-    await tester.view.setPhysicalSize(const Size(1080, 2400));
-    await tester.view.setDevicePixelRatio(1);
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
