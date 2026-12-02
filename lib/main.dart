@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'learning_tools.dart';
+import 'curriculum.dart';
 
 const navy = Color(0xFF17324D);
 const teal = Color(0xFF21A99A);
@@ -168,6 +169,8 @@ class SubjectsPage extends StatelessWidget {
  const SubjectsPage({super.key,required this.onLesson,required this.done});
  @override Widget build(BuildContext context)=>ListView(padding:const EdgeInsets.all(20),children:[
   const Text('المواد الدراسية',style:TextStyle(fontSize:26,fontWeight:FontWeight.bold,color:navy)),
+  const SizedBox(height:10),
+  SizedBox(width:double.infinity,child:FilledButton.icon(onPressed:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>const CurriculumPage())),icon:const Icon(Icons.menu_book_rounded),label:const Text('افتح المنهج العراقي الكامل حسب الكتب'))),
   const Text('اختر مادة ولنبدأ المغامرة!'),const SizedBox(height:18),
   ...subjects.map((s)=>Card(color:s.color,elevation:0,shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(20)),child:ExpansionTile(leading:Text(s.emoji,style:const TextStyle(fontSize:30)),title:Text(s.title,style:const TextStyle(fontWeight:FontWeight.bold,color:navy)),subtitle:Text(s.subtitle),children:s.lessons.map((l)=>ListTile(title:Text(l.title),subtitle:Text(l.description),trailing:Icon(done.contains('${s.title}|${l.title}')?Icons.check_circle:Icons.play_circle_fill,color:teal),onTap:()=>onLesson(s,l))).toList())))
  ]);
