@@ -138,7 +138,7 @@ class OfflineReportPage extends StatelessWidget {
   final Set<String> completed;
   const OfflineReportPage({super.key, required this.completed});
   @override Widget build(BuildContext context) {
-    const subjects = ['اللغة العربية','الرياضيات','العلوم والحياة','اللغة الإنجليزية'];
+    const subjects = ['اللغة العربية','الرياضيات','العلوم والحياة','اللغة الإنجليزية','القرآن الكريم والتربية الإسلامية'];
     final total=completed.length;
     return Scaffold(appBar:AppBar(title:const Text('تقرير تقدم الطفل')),body:ListView(padding:const EdgeInsets.all(20),children:[
       const LearningBuddy(),
