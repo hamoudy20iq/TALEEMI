@@ -1,7 +1,8 @@
 import 'dart:math' as math;
+// Keep compatibility with the current Flutter Material entrypoint while the SDK migration settles.
+// ignore_for_file: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 const Color taleemiNavy = Color(0xFF17324D);
 const Color taleemiTeal = Color(0xFF21A99A);
