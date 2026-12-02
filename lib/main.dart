@@ -147,11 +147,21 @@ class HomePage extends StatelessWidget {
    const SizedBox(height:18),Row(children:[_stat('⭐','$stars','نجمة'),const SizedBox(width:12),_stat('📚','$completed','درس مكتمل')]),
    const SizedBox(height:18),SizedBox(width:double.infinity,child:FilledButton(style:FilledButton.styleFrom(backgroundColor:gold,foregroundColor:navy),onPressed:onStart,child:const Text('ابدأ التعلم  ←',style:TextStyle(fontWeight:FontWeight.bold)))),
   ])),
+  const SizedBox(height:18),
+  const Row(children:[LearningBuddy(),SizedBox(width:12),Expanded(child:Text('أنا بومة تعليمية! هيا نتعلم ونلعب معاً 🦉',style:TextStyle(fontSize:16,fontWeight:FontWeight.bold,color:navy)))]),
+  const SizedBox(height:14),
+  Wrap(spacing:10,runSpacing:10,children:[
+   _toolShortcut(context,'✏️','الرسم والكتابة',const DrawingPracticePage()),
+   _toolShortcut(context,'🎧','استمع واختر',const ListeningGamePage()),
+   _toolShortcut(context,'🏅','اختبار الوحدة',const UnitExamPage()),
+  ]),
   const SizedBox(height:24),const Text('ماذا سنتعلم اليوم؟',style:TextStyle(fontSize:20,fontWeight:FontWeight.bold,color:navy)),
   const SizedBox(height:12),...subjects.map((s)=>Padding(padding:const EdgeInsets.only(bottom:12),child:SubjectCard(subject:s,onTap:()=>onLesson(s,s.lessons.first),progress:0))),
  ]);
 }
 Widget _stat(String emoji,String value,String label)=>Expanded(child:Container(padding:const EdgeInsets.all(12),decoration:BoxDecoration(color:Colors.white.withValues(alpha:.13),borderRadius:BorderRadius.circular(16)),child:Row(children:[Text(emoji,style:const TextStyle(fontSize:22)),const SizedBox(width:8),Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(value,style:const TextStyle(color:Colors.white,fontSize:20,fontWeight:FontWeight.bold)),Text(label,style:const TextStyle(color:Colors.white70,fontSize:12))])])));
+
+Widget _toolShortcut(BuildContext context,String emoji,String label,Widget page)=>SizedBox(width:MediaQuery.of(context).size.width/3-22,child:Card(color:Colors.white,elevation:0,child:InkWell(borderRadius:BorderRadius.circular(16),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>page)),child:Padding(padding:const EdgeInsets.symmetric(vertical:16,horizontal:6),child:Column(children:[Text(emoji,style:const TextStyle(fontSize:27)),const SizedBox(height:6),Text(label,textAlign:TextAlign.center,style:const TextStyle(fontSize:13,fontWeight:FontWeight.bold,color:navy))])))));
 
 class SubjectsPage extends StatelessWidget {
  final void Function(Subject,Lesson) onLesson;final Set<String> done;
@@ -179,6 +189,11 @@ class _LessonPageState extends State<LessonPage>{
   Container(height:150,decoration:BoxDecoration(color:widget.subject.color,borderRadius:BorderRadius.circular(26)),child:Center(child:Text(widget.lesson.emoji,style:const TextStyle(fontSize:76)))),
   const SizedBox(height:22),Text(widget.lesson.title,style:const TextStyle(fontSize:25,fontWeight:FontWeight.bold,color:navy)),
   const SizedBox(height:8),Text(widget.lesson.description,style:const TextStyle(fontSize:18,color:Colors.black87)),
+  const SizedBox(height:12),
+  Row(children:[
+   const LearningBuddy(),const SizedBox(width:12),
+   Expanded(child:OutlinedButton.icon(onPressed:()=>TaleemiVoice.speak('${widget.lesson.title}. ${widget.lesson.description}'),icon:const Icon(Icons.volume_up),label:const Text('استمع للحرف والكلمة'))),
+  ]),
   const SizedBox(height:24),Container(padding:const EdgeInsets.all(18),decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(20)),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
    const Text('هيا نختبر معلوماتك! 🧠',style:TextStyle(fontSize:18,fontWeight:FontWeight.bold,color:navy)),
    const SizedBox(height:14),Text(widget.lesson.question,style:const TextStyle(fontSize:18)),
