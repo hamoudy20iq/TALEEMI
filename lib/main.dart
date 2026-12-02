@@ -4,6 +4,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'learning_tools.dart';
 
 const navy = Color(0xFF17324D);
 const teal = Color(0xFF21A99A);
@@ -112,7 +113,7 @@ class _LearningShellState extends State<LearningShell> {
       HomePage(name:childName,stars:stars,completed:completed,onEdit:editName,onStart:()=>setState(()=>tab=1),onLesson:(s,l)=>openLesson(s,l)),
       SubjectsPage(onLesson:(s,l)=>openLesson(s,l),done:done),
       AchievementsPage(stars:stars,completed:completed,total:subjects.fold<int>(0,(a,s)=>a+s.lessons.length)),
-      ParentPage(name:childName,stars:stars,completed:completed,onEdit:editName,onReset:resetProgress),
+      ParentPage(name:childName,stars:stars,completed:completed,done:done,onEdit:editName,onReset:resetProgress),
     ];
     return Directionality(textDirection:TextDirection.rtl,child:Scaffold(
       body:SafeArea(child:IndexedStack(index:tab,children:pages)),
@@ -126,7 +127,7 @@ class _LearningShellState extends State<LearningShell> {
     ));
   }
   void openLesson(Subject s,Lesson l){
-    Navigator.of(context).push(MaterialPageRoute(builder:(_)=>LessonPage(subject:s,lesson:l,isDone:done.contains(l.title),onCorrect:()=>saveProgress(l.title))));
+    Navigator.of(context).push(MaterialPageRoute(builder:(_)=>LessonPage(subject:s,lesson:l,isDone:done.contains('${s.title}|${l.title}'),onCorrect:()=>saveProgress('${s.title}|${l.title}'))));
   }
   Future<void> resetProgress() async {
     final ok=await showDialog<bool>(context:context,builder:(ctx)=>AlertDialog(title:const Text('إعادة ضبط التقدم؟'),content:const Text('سيتم حذف النجوم والدروس المنجزة من هذا الجهاز.'),actions:[TextButton(onPressed:()=>Navigator.pop(ctx,false),child:const Text('إلغاء')),FilledButton(onPressed:()=>Navigator.pop(ctx,true),child:const Text('إعادة الضبط'))]));
@@ -158,7 +159,7 @@ class SubjectsPage extends StatelessWidget {
  @override Widget build(BuildContext context)=>ListView(padding:const EdgeInsets.all(20),children:[
   const Text('المواد الدراسية',style:TextStyle(fontSize:26,fontWeight:FontWeight.bold,color:navy)),
   const Text('اختر مادة ولنبدأ المغامرة!'),const SizedBox(height:18),
-  ...subjects.map((s)=>Card(color:s.color,elevation:0,shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(20)),child:ExpansionTile(leading:Text(s.emoji,style:const TextStyle(fontSize:30)),title:Text(s.title,style:const TextStyle(fontWeight:FontWeight.bold,color:navy)),subtitle:Text(s.subtitle),children:s.lessons.map((l)=>ListTile(title:Text(l.title),subtitle:Text(l.description),trailing:Icon(done.contains(l.title)?Icons.check_circle:Icons.play_circle_fill,color:teal),onTap:()=>onLesson(s,l))).toList())))
+  ...subjects.map((s)=>Card(color:s.color,elevation:0,shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(20)),child:ExpansionTile(leading:Text(s.emoji,style:const TextStyle(fontSize:30)),title:Text(s.title,style:const TextStyle(fontWeight:FontWeight.bold,color:navy)),subtitle:Text(s.subtitle),children:s.lessons.map((l)=>ListTile(title:Text(l.title),subtitle:Text(l.description),trailing:Icon(done.contains('${s.title}|${l.title}')?Icons.check_circle:Icons.play_circle_fill,color:teal),onTap:()=>onLesson(s,l))).toList())))
  ]);
 }
 class SubjectCard extends StatelessWidget {
@@ -201,8 +202,8 @@ class AchievementsPage extends StatelessWidget {
 }
 
 class ParentPage extends StatelessWidget {
- final String name;final int stars,completed;final VoidCallback onEdit,onReset;
- const ParentPage({super.key,required this.name,required this.stars,required this.completed,required this.onEdit,required this.onReset});
+ final String name;final int stars,completed;final Set<String> done;final VoidCallback onEdit,onReset;
+ const ParentPage({super.key,required this.name,required this.stars,required this.completed,required this.done,required this.onEdit,required this.onReset});
  @override Widget build(BuildContext context)=>ListView(padding:const EdgeInsets.all(22),children:[
   const Text('ركن الأهل 👨‍👩‍👧',style:TextStyle(fontSize:26,fontWeight:FontWeight.bold,color:navy)),
   const SizedBox(height:8),const Text('تابع تقدم طفلك وشجعه باستمرار.'),
@@ -211,6 +212,7 @@ class ParentPage extends StatelessWidget {
    const Divider(height:1),ListTile(leading:const Icon(Icons.star,color:gold),title:const Text('مجموع النجوم'),subtitle:Text('$stars نجمة')),
    const Divider(height:1),ListTile(leading:const Icon(Icons.menu_book,color:teal),title:const Text('الدروس المكتملة'),subtitle:Text('$completed درس')),
   ])),
+  const SizedBox(height:14),FilledButton.icon(onPressed:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>OfflineReportPage(completed:done))),icon:const Icon(Icons.analytics_outlined),label:const Text('عرض التقرير التفصيلي')),
   const SizedBox(height:18),OutlinedButton.icon(onPressed:onReset,icon:const Icon(Icons.restart_alt),label:const Text('إعادة ضبط تقدم التعلم'),style:OutlinedButton.styleFrom(foregroundColor:coral,padding:const EdgeInsets.all(15))),
   const SizedBox(height:24),const Text('تعليمي – رفيق طفلك في أولى خطوات التعلم.',textAlign:TextAlign.center,style:TextStyle(color:Colors.black54)),
  ]);
