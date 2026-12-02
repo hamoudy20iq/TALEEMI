@@ -42,6 +42,13 @@ LessonContent buildLessonContent(String book, String unit, String topic) {
         const LessonQuestion('كيف نتعلم الحرف؟',['نسمع صوته ونقرأ أمثلة','نترك القراءة','نعد الأرقام فقط'],0,'نسمع الحرف ونشاهده ونقرأ كلمات تحتويه.')
       ]);
     }
+    if (topic.contains('الاستماع') && unit.contains('أسرتي')) return const LessonContent(
+      'أنظر إلى صور أسرتي وأتحدث عمّا أراه. الأسرة تضم أفراداً نحبهم ونحترمهم، ونتعامل مع كل فرد بلطف ومساعدة. أصف الصور بجمل قصيرة، ثم أكون قصة قصيرة مرتبة من الصور الثلاث. أستمع إلى وصف المعلم وأعيد التعبير بكلماتي.',
+      '👨‍👩‍👧‍👦', [
+        LessonQuestion('عن ماذا نتحدث في هذا الدرس؟',['أسرتي','الأعداد','النباتات'],0,'موضوع الوحدة الأولى هو أسرتي.'),
+        LessonQuestion('كيف أتعامل مع أفراد أسرتي؟',['بالمحبة والاحترام والمساعدة','بالإزعاج','بتجاهلهم'],0,'نتعامل مع أفراد الأسرة بمحبة واحترام.'),
+        LessonQuestion('ماذا أكون من الصور الثلاث؟',['قصة قصيرة','عملية جمع','جدول أعداد'],0,'نشاهد الصور ونرتبها لتكوين قصة قصيرة.'),
+      ]);
     if (topic.contains('المد') || topic.contains('الوعي الصوتي')) return const LessonContent('الصوت القصير نسمعه مع حركة قصيرة: الفتحة والضمة والكسرة. أما صوت المد فيكون أطول: الألف بعد الفتحة، والواو بعد الضمة، والياء بعد الكسرة. نستمع إلى الصوت ثم نعيده ونلاحظ الفرق بين الصوت القصير والطويل.', '🎧', [
       LessonQuestion('أي حرف يمد الصوت بعد الفتحة؟',['الألف','الواو','الياء'],0,'الألف تمد الصوت المفتوح.'),
       LessonQuestion('أي صوت تمده الواو؟',['الضمة','الكسرة','الفتحة'],0,'الواو تأتي بعد الضمة لمد الصوت.'),
@@ -69,6 +76,27 @@ LessonContent buildLessonContent(String book, String unit, String topic) {
   }
 
   if (isMath) {
+    if (topic.contains('نمط') || topic.contains('الأنماط')) return const LessonContent(
+      'النمط هو ترتيب يتكرر وفق قاعدة. قد نرتب ألواناً أو أشكالاً أو أعداداً، ثم نلاحظ ما الذي يتكرر ونتوقع العنصر التالي. مثال: أحمر، أزرق، أحمر، أزرق؛ اللونان يتكرران بالترتيب نفسه.',
+      '🔴🔵🔴🔵', [
+        LessonQuestion('ما النمط؟',['ترتيب يتكرر وفق قاعدة','أشياء بلا ترتيب','عملية طرح'],0,'النمط ترتيب له قاعدة تتكرر.'),
+        LessonQuestion('ما اللون التالي في أحمر، أزرق، أحمر، أزرق؟',['أحمر','أخضر','أصفر'],0,'يتكرر الأحمر ثم الأزرق.'),
+        LessonQuestion('ماذا نلاحظ في النمط؟',['ما الذي يتكرر','صوت الأشياء','رائحة الألوان'],0,'نبحث عن الجزء المتكرر.'),
+      ]);
+    if (topic.contains('مقارنة') || topic.contains('ترتيب الأعداد') || topic.contains('السابق والتالي') || topic.contains('الأعداد الترتيبية')) return const LessonContent(
+      'نقارن الأعداد لنعرف الأكبر والأصغر أو إذا كان العددان متساويين. ونرتب الأعداد من الأصغر إلى الأكبر أو بالعكس. العدد السابق يأتي قبل العدد، والعدد التالي يأتي بعده. نستخدم خط الأعداد لمساعدتنا.',
+      '🔢↔️', [
+        LessonQuestion('أي عدد أكبر: ٥ أم ٣؟',['٥','٣','متساويان'],0,'خمسة أكبر من ثلاثة.'),
+        LessonQuestion('ما العدد التالي للعدد ٦؟',['٥','٧','٤'],1,'العدد التالي يأتي بعده، وهو ٧.'),
+        LessonQuestion('بماذا يساعدنا خط الأعداد؟',['مقارنة الأعداد وترتيبها','معرفة الألوان','قراءة الكلمات'],0,'خط الأعداد يوضح ترتيب الأعداد.'),
+      ]);
+    if (topic.contains('الأعداد') || topic.contains('العدد')) return const LessonContent(
+      'نتعلم قراءة العدد وكتابته وتمثيله بالأشياء. نعد مجموعة من الأشياء واحداً واحداً، ثم نختار الرمز الذي يبين عددها. نكرر العد ونرسم العدد ونكتبه حتى نربط بين الكمية والرمز.',
+      '🔢🧸', [
+        LessonQuestion('ماذا يمثل العدد؟',['كمية الأشياء','لون الأشياء','صوت الأشياء'],0,'العدد يبين كمية الأشياء.'),
+        LessonQuestion('إذا رأيت ثلاث كرات، فما العدد؟',['٢','٣','٤'],1,'ثلاث كرات يمثلها العدد ٣.'),
+        LessonQuestion('كيف نتأكد من العدد؟',['نعد الأشياء واحداً واحداً','نخمن فقط','نتجاهل المجموعة'],0,'نعد الأشياء لنتأكد من الكمية.'),
+      ]);
     if (topic.contains('جمع') || topic.contains('الجمع')) return const LessonContent('الجمع يعني أن نضم مجموعتين لنجد العدد الكلي. مثال: لدينا تفاحتان ثم أضفنا تفاحة واحدة، فأصبح لدينا ثلاث تفاحات. نكتب: ٢ + ١ = ٣. نستخدم الأشياء والصور وخط الأعداد لنتحقق من الناتج.', '🍎➕🍎', [
       LessonQuestion('ماذا يعني الجمع؟',['ضم مجموعتين','إزالة الأشياء','ترتيب الحروف'],0,'الجمع يضم الكميات معاً.'),
       LessonQuestion('كم يساوي ٢ + ١؟',['٢','٣','٤'],1,'اثنتان ومعهما واحدة تساوي ثلاثاً.'),
@@ -112,6 +140,20 @@ LessonContent buildLessonContent(String book, String unit, String topic) {
       LessonQuestion('ماذا تحتاج الكائنات الحية؟',['الماء والهواء والغذاء','الألعاب فقط','الملابس فقط'],0,'تحتاج الكائنات الحية إلى احتياجات أساسية.'),
       LessonQuestion('هل الحجر ينمو؟',['لا','نعم مثل النبات','يتغذى'],0,'الحجر شيء غير حي.')
     ]);
+    if (topic.contains('احتياجات')) return const LessonContent(
+      'تحتاج الكائنات الحية إلى الماء والغذاء والهواء لكي تبقى حية. تختلف حاجات النباتات والحيوانات وطرق حصولها عليها؛ فالنبات يحتاج إلى الماء والهواء وضوء الشمس، والحيوان يحتاج إلى الماء والغذاء والهواء. نلاحظ ما يحدث للكائن الحي عندما لا يحصل على حاجاته.',
+      '💧☀️🌿', [
+        LessonQuestion('ما حاجات الكائنات الحية الأساسية؟',['الماء والغذاء والهواء','الألعاب والكتب','الألوان فقط'],0,'تحتاج الكائنات الحية إلى الماء والغذاء والهواء.'),
+        LessonQuestion('ماذا يحتاج النبات أيضاً لينمو؟',['ضوء الشمس','الألعاب','الحذاء'],0,'يساعد ضوء الشمس النبات على النمو.'),
+        LessonQuestion('لماذا تحتاج الكائنات الحية إلى حاجاتها؟',['لكي تبقى حية','لتغير لونها','لتصبح أشياء غير حية'],0,'الحاجات ضرورية لبقاء الكائن الحي.'),
+      ]);
+    if (topic.contains('النمو') || topic.contains('التكاثر')) return const LessonContent(
+      'تنمو الكائنات الحية وتتغير مع مرور الوقت. يكبر الإنسان والحيوان، وتنمو النباتات من بذور صغيرة إلى نباتات أكبر. وتتكاثر الكائنات الحية لتنتج أفراداً جديدة من النوع نفسه. نلاحظ مراحل النمو في الصور ونقارن بين الصغير والكبير.',
+      '🌱🐣🧒', [
+        LessonQuestion('ماذا يحدث للكائن الحي مع مرور الوقت؟',['ينمو ويتغير','يبقى بالحجم نفسه دائماً','يتحول إلى حجر'],0,'الكائنات الحية تنمو وتتغير.'),
+        LessonQuestion('من أين ينمو نبات جديد في أمثلة كثيرة؟',['من بذرة','من حجر','من قطعة زجاج'],0,'تنمو نباتات كثيرة من البذور.'),
+        LessonQuestion('ماذا يعني التكاثر؟',['إنتاج أفراد جديدة من النوع نفسه','تغيير اللون','التوقف عن النمو'],0,'التكاثر ينتج أفراداً جديدة.'),
+      ]);
     if (topic.contains('نبات') || topic.contains('أجزاء النباتات')) return const LessonContent('للنبات أجزاء تساعده على العيش. الجذر يثبت النبات في التربة ويمتص الماء، والساق يحمل الأوراق والأزهار، والأوراق تساعد النبات على صنع غذائه، والزهرة قد تتحول إلى ثمرة فيها بذور. نلاحظ أجزاء النبات ونقارن بينها.', '🌳🌼', [
       LessonQuestion('أي جزء يمتص الماء من التربة؟',['الجذر','الزهرة','الثمرة'],0,'الجذر يمتص الماء ويثبت النبات.'),
       LessonQuestion('أي جزء يحمل الأوراق؟',['الساق','الجذر','البذرة'],0,'الساق يحمل الأوراق والأزهار.'),
@@ -164,11 +206,48 @@ LessonContent buildLessonContent(String book, String unit, String topic) {
     ]);
   }
 
-  if (english) return const LessonContent('Listen and repeat. Look at the words and pictures in your pupil’s book. Say each word slowly, then try to use it in a short sentence. Ask a teacher or adult to help you pronounce new words.', '🇬🇧🔤', [
-    LessonQuestion('What should you do first?',['Listen and look','Close the book','Skip the words'],0,'Listen and look before repeating.'),
-    LessonQuestion('How can you practise a new word?',['Say it aloud','Ignore it','Hide the picture'],0,'Repeat the word aloud.'),
-    LessonQuestion('Who can help with pronunciation?',['A teacher or adult','No one','A toy'],0,'A teacher or adult can help.')
-  ]);
+  if (isEnglish) {
+    if (topic.contains('Alphabet') || topic.contains('letters')) return const LessonContent('Look at the letter in your book. Listen to its name and sound, then repeat it. Find a word that begins with the letter. Practise saying the letter and matching it to its picture.', '🔤', [
+      LessonQuestion('What do you practise?',['A letter and its sound','A long story','A maths sum'],0,'We practise the letter and its sound.'),
+      LessonQuestion('What should you do after listening?',['Repeat the sound','Close the book','Skip the letter'],0,'Listen and repeat.'),
+      LessonQuestion('What begins with A?',['Apple','Ball','Cat'],0,'Apple begins with A.')
+    ]);
+    if (topic.contains('Greetings') || topic.contains('Hello')) return const LessonContent('We use Hello to greet someone and Goodbye when we leave. We can ask: What is your name? We can answer: I am Ahmed. Listen, repeat, and practise with a friend or adult.', '👋', [
+      LessonQuestion('What do we say when we meet someone?',['Hello','Goodbye','Good night'],0,'Hello is a greeting.'),
+      LessonQuestion('What do we say when we leave?',['Goodbye','Hello','Apple'],0,'Goodbye is used when leaving.'),
+      LessonQuestion('How do we ask a name?',['What is your name?','How many?','Where is it?'],0,'We ask: What is your name?')
+    ]);
+    if (topic.contains('school') || topic.contains('Classroom')) return const LessonContent('Look at the classroom pictures and name the school objects. Listen and repeat each word. Follow simple instructions: Stand up, Sit down, Hands up, Hands down, and Turn around.', '🏫', [
+      LessonQuestion('What does “Stand up” mean?',['قف','اجلس','استدر'],0,'Stand up means قف.'),
+      LessonQuestion('What does “Sit down” mean?',['اجلس','قف','ارفع يديك'],0,'Sit down means اجلس.'),
+      LessonQuestion('Where do we practise these words?',['At school','At the zoo','At the beach'],0,'We practise these words at school.')
+    ]);
+    if (topic.contains('toys') || topic.contains('Toys')) return const LessonContent('Look at the toys and count them. Say the numbers from one to ten. Ask and answer: What is it? How many toys? How old are you? Listen and repeat clearly.', '🧸🚗', [
+      LessonQuestion('What do we count in this lesson?',['Toys','Trees','Shoes'],0,'We count toys.'),
+      LessonQuestion('Which question asks about quantity?',['How many?','What is your name?','Goodbye'],0,'How many asks about quantity.'),
+      LessonQuestion('Which number comes after two?',['Three','One','Five'],0,'Three comes after two.')
+    ]);
+    if (topic.contains('zoo') || topic.contains('Animals')) return const LessonContent('At the zoo we can see animals such as a camel, a tiger, and a penguin. Listen to each animal name and repeat it. Describe an animal with simple words such as big, little, long, or funny.', '🦁🐧🐪', [
+      LessonQuestion('Which animal is named in this lesson?',['Camel','Pencil','Window'],0,'Camel is an animal.'),
+      LessonQuestion('What does “big” mean?',['كبير','صغير','طويل'],0,'Big means كبير.'),
+      LessonQuestion('Where can we see zoo animals?',['At the zoo','In a classroom','In a kitchen'],0,'Zoo animals can be seen at the zoo.')
+    ]);
+    if (topic.contains('body') || topic.contains('Parts of the body')) return const LessonContent('Learn the names of body parts: head, eyes, ears, nose, hands, arms, legs, feet, and toes. Point to each part, listen to its English name, and repeat. Practise: I have two eyes.', '🧍', [
+      LessonQuestion('What does “eyes” mean?',['عيون','أذنان','يدان'],0,'Eyes means عيون.'),
+      LessonQuestion('How many eyes do we usually have?',['Two','One','Four'],0,'We usually have two eyes.'),
+      LessonQuestion('What does “nose” mean?',['أنف','رأس','قدم'],0,'Nose means أنف.')
+    ]);
+    if (topic.contains('family') || topic.contains('Family')) return const LessonContent('Learn family words: dad, mum, sister, brother, grandma, and grandpa. Look at the family picture and say who you can see. Practise: This is my mum. This is my brother.', '👨‍👩‍👧‍👦', [
+      LessonQuestion('What does “mum” mean?',['أم','أب','أخ'],0,'Mum means أم.'),
+      LessonQuestion('What does “brother” mean?',['أخ','أخت','جد'],0,'Brother means أخ.'),
+      LessonQuestion('Which word means grandfather?',['Grandpa','Sister','Mum'],0,'Grandpa means جد.')
+    ]);
+    return const LessonContent('Listen and repeat. Look at the words and pictures in your pupil’s book. Say each word slowly, then try to use it in a short sentence. Ask a teacher or adult to help you pronounce new words.', '🇬🇧🔤', [
+      LessonQuestion('What should you do first?',['Listen and look','Close the book','Skip the words'],0,'Listen and look before repeating.'),
+      LessonQuestion('How can you practise a new word?',['Say it aloud','Ignore it','Hide the picture'],0,'Repeat the word aloud.'),
+      LessonQuestion('Who can help with pronunciation?',['A teacher or adult','No one','A toy'],0,'A teacher or adult can help.')
+    ]);
+  }
 
   if (isIslamic) {
     if (topic.contains('الفاتحة')) return const LessonContent('سورة الفاتحة سورة عظيمة نقرأها في الصلاة. نتعلم تلاوتها بهدوء ونستمع إلى قراءتها الصحيحة، ثم نردد آياتها بمساعدة المعلم أو ولي الأمر ونحافظ على احترام القرآن الكريم.', '📖', [
