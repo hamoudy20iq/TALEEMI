@@ -62,7 +62,7 @@ class _DrawingPainter extends CustomPainter {
     final grid = Paint()..color = const Color(0xFFE8EEF2)..strokeWidth = 1;
     for (double y = 50; y < size.height; y += 50) { canvas.drawLine(Offset(0,y), Offset(size.width,y), grid); }
     final pen = Paint()..color = taleemiTeal..strokeWidth = 7..strokeCap = StrokeCap.round;
-    for (int i=0; i<points.length-1; i++) { if(points[i]!=null && points[i+1]!=null) canvas.drawLine(points[i]!,points[i+1]!,pen); }
+    for (int i=0; i<points.length-1; i++) { if (points[i] != null && points[i+1] != null) { canvas.drawLine(points[i]!, points[i+1]!, pen); } }
   }
   @override bool shouldRepaint(covariant _DrawingPainter old) => old.points != points;
 }
@@ -83,12 +83,12 @@ class _ListeningGamePageState extends State<ListeningGamePage> {
   @override void initState(){super.initState(); _say();}
   Future<void> _say() => TaleemiVoice.speak(items[index].$1);
   void _answer(int choice) {
-    if(correct!=null) return;
+    if (correct != null) { return; }
     final ok=choice==items[index].$4;
-    setState(() { correct=ok; if(ok) score++; });
+    setState(() { correct=ok; if (ok) { score++; } });
     TaleemiVoice.speak(ok ? 'أحسنت، إجابة صحيحة' : 'حاول مرة أخرى');
   }
-  void _next() { if(index==items.length-1){ Navigator.pop(context); return; } setState((){index++;correct=null;}); _say(); }
+  void _next() { if (index == items.length-1) { Navigator.pop(context); return; } setState((){index++;correct=null;}); _say(); }
   @override void dispose(){TaleemiVoice.stop();super.dispose();}
   @override Widget build(BuildContext context) => Scaffold(appBar: AppBar(title: const Text('استمع واختر')),
     body: Padding(padding: const EdgeInsets.all(22), child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
