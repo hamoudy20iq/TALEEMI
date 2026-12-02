@@ -135,10 +135,14 @@ class _CurriculumItemPageState extends State<CurriculumItemPage> {
         .toList();
     final result = <String>[widget.item.title, ...others.take(3)];
     while (result.length < 4) {
-      result.addAll(['استمع إلى الدرس مرة أخرى', 'شاهد الصور وتذكر الموضوع']);
+      result.addAll(['راجع موضوع الوحدة', 'استمع إلى عنوان الدرس']);
     }
-    return result.take(4).toList();
+    final options = result.take(4).toList();
+    final shift = widget.item.page % 4;
+    return [...options.skip(shift), ...options.take(shift)];
   }
+
+  int get correctIndex => (4 - (widget.item.page % 4)) % 4;
 
   @override
   void dispose() {
@@ -207,7 +211,7 @@ class _CurriculumItemPageState extends State<CurriculumItemPage> {
                 style: OutlinedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 12),
                   backgroundColor: selected == i
-                      ? (checked ? (i == 0 ? const Color(0xFFDDF5E5) : const Color(0xFFFFE5DF)) : const Color(0xFFE7F5F1))
+                      ? (checked ? (i == correctIndex ? const Color(0xFFDDF5E5) : const Color(0xFFFFE5DF)) : const Color(0xFFE7F5F1))
                       : Colors.white,
                   side: BorderSide(color: selected == i ? const Color(0xFF21A99A) : Colors.black26),
                 ),
@@ -223,19 +227,19 @@ class _CurriculumItemPageState extends State<CurriculumItemPage> {
               onPressed: selected == null ? null : () {
                 if (!checked) {
                   setState(() => checked = true);
-                  TaleemiVoice.speak(selected == 0 ? 'أحسنت، هذا عنوان درسنا' : 'حاول مرة أخرى، استمع إلى عنوان الدرس');
-                } else if (selected == 0) {
+                  TaleemiVoice.speak(selected == correctIndex ? 'أحسنت، هذا عنوان درسنا' : 'حاول مرة أخرى، استمع إلى عنوان الدرس');
+                } else if (selected == correctIndex) {
                   Navigator.pop(context);
                 } else {
                   setState(() { checked = false; selected = null; });
                 }
               },
-              child: Text(!checked ? 'تحقق من إجابتي' : selected == 0 ? 'أنهيت النشاط' : 'أعد المحاولة'),
+              child: Text(!checked ? 'تحقق من إجابتي' : selected == correctIndex ? 'أنهيت النشاط' : 'أعد المحاولة'),
             ),
             if (checked)
               Padding(
                 padding: const EdgeInsets.only(top: 10),
-                child: Text(selected == 0 ? 'أحسنت! ⭐ تذكرت عنوان الدرس.' : 'لا بأس، استمع مرة أخرى ثم حاول.', style: const TextStyle(fontWeight: FontWeight.bold)),
+                child: Text(selected == correctIndex ? 'أحسنت! ⭐ تذكرت عنوان الدرس.' : 'لا بأس، استمع مرة أخرى ثم حاول.', style: const TextStyle(fontWeight: FontWeight.bold)),
               ),
             const SizedBox(height: 16),
             Container(
