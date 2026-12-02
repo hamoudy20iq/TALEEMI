@@ -1,3 +1,6 @@
+// The current Flutter SDK marks the legacy Material entrypoint as deprecated.
+// Keep the compatibility import until the SDK migration is complete.
+// ignore_for_file: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -80,7 +83,7 @@ class _LearningShellState extends State<LearningShell> {
   @override void initState(){super.initState(); _load();}
   Future<void> _load() async {
     final p=await SharedPreferences.getInstance();
-    if(!mounted)return;
+    if (!mounted) { return; }
     setState(() {
       childName=p.getString('childName')??'صديقي';
       stars=p.getInt('stars')??0;
@@ -89,7 +92,7 @@ class _LearningShellState extends State<LearningShell> {
     });
   }
   Future<void> saveProgress(String id) async {
-    if(done.contains(id))return;
+    if (done.contains(id)) { return; }
     final p=await SharedPreferences.getInstance();
     setState(() {done.add(id);stars+=3;completed=done.length;});
     await p.setStringList('done',done.toList());
