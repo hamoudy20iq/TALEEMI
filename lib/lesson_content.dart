@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-
 class LessonQuestion {
   final String prompt;
   final List<String> options;
