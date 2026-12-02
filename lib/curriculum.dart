@@ -1,6 +1,7 @@
 // ignore_for_file: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'learning_tools.dart';
+import 'lesson_content.dart';
 
 class CurriculumItem {
   final String title;
@@ -105,44 +106,10 @@ class CurriculumItemPage extends StatefulWidget {
 }
 
 class _CurriculumItemPageState extends State<CurriculumItemPage> {
-  int? selected;
-  bool checked = false;
-  bool get isMath => widget.book.title.contains('رياضيات');
-  bool get isScience => widget.book.title.contains('علوم');
-  bool get isEnglish => widget.book.title.contains('English');
-  bool get isIslamic => widget.book.title.contains('الإسلامية') || widget.book.title.contains('القرآن');
-  String get visual {
-    final t = widget.item.title;
-    if (t.contains('حرف') || t.contains('التهيئة')) return '🔤';
-    if (t.contains('عدد') || t.contains('جمع') || t.contains('طرح') || t.contains('الأعداد')) return '🔢';
-    if (t.contains('نبات') || t.contains('أرض') || t.contains('بيئة')) return '🌱';
-    if (t.contains('حيوان') || t.contains('الكائنات')) return '🐾';
-    if (t.contains('ماء') || t.contains('مائية')) return '💧';
-    if (t.contains('جسم') || t.contains('الحواس')) return '🧍';
-    if (t.contains('صوت') || t.contains('استماع')) return '🎧';
-    if (t.contains('شكل') || t.contains('هندسة')) return '🔺';
-    if (isEnglish) return '🅰️';
-    if (isIslamic) return '🕌';
-    if (isMath) return '🧮';
-    if (isScience) return '🔬';
-    return '📚';
-  }
-
-  List<String> get choices {
-    final others = widget.unit.items
-        .where((x) => x.title != widget.item.title)
-        .map((x) => x.title)
-        .toList();
-    final result = <String>[widget.item.title, ...others.take(3)];
-    while (result.length < 4) {
-      result.addAll(['راجع موضوع الوحدة', 'استمع إلى عنوان الدرس']);
-    }
-    final options = result.take(4).toList();
-    final shift = widget.item.page % 4;
-    return [...options.skip(shift), ...options.take(shift)];
-  }
-
-  int get correctIndex => (4 - (widget.item.page % 4)) % 4;
+  final Map<int, int> answers = {};
+  late final LessonContent lesson = buildLessonContent(
+    widget.book.title, widget.unit.title, widget.item.title,
+  );
 
   @override
   void dispose() {
@@ -152,7 +119,9 @@ class _CurriculumItemPageState extends State<CurriculumItemPage> {
 
   @override
   Widget build(BuildContext context) {
-    final explanation = 'درسنا اليوم هو: ${widget.item.title}. نحن نتعلم هذا الموضوع ضمن ${widget.unit.title}. افتح الكتاب المدرسي عند الصفحة ${widget.item.page}، وشاهد الصور والأنشطة، ثم أجب عن سؤال التذكر.';
+    final completed = answers.length == lesson.questions.length;
+    final score = lesson.questions.asMap().entries
+        .where((e) => answers[e.key] == e.value.answer).length;
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
@@ -172,80 +141,124 @@ class _CurriculumItemPageState extends State<CurriculumItemPage> {
                 borderRadius: BorderRadius.circular(26),
               ),
               child: Column(children: [
-                Text(visual, style: const TextStyle(fontSize: 82)),
+                Text(lesson.visual, style: const TextStyle(fontSize: 76)),
                 const SizedBox(height: 10),
                 Text(widget.item.title, textAlign: TextAlign.center,
                   style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Color(0xFF17324D))),
-                const SizedBox(height: 8),
-                const Text('شاهد الرمز، المسه، واستمع إلى اسم الدرس', textAlign: TextAlign.center),
                 const SizedBox(height: 12),
                 FilledButton.icon(
-                  onPressed: () => TaleemiVoice.speak('${widget.item.title}. صفحة ${widget.item.page}. ${widget.unit.title}'),
-                  icon: const Icon(Icons.volume_up_rounded), label: const Text('استمع إلى الدرس'),
+                  onPressed: () => TaleemiVoice.speak(lesson.reading),
+                  icon: const Icon(Icons.volume_up_rounded),
+                  label: const Text('استمع إلى الموضوع كاملاً'),
                 ),
               ]),
             ),
-            const SizedBox(height: 18),
-            const Text('اقرأ وتعلّم', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 8),
+            const SizedBox(height: 20),
+            const Text('📘 اقرأ الموضوع وتعلّم', style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 10),
             Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18)),
+              padding: const EdgeInsets.all(18),
+              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(explanation, style: const TextStyle(fontSize: 18, height: 1.7)),
-                const SizedBox(height: 10),
+                SelectableText(lesson.reading, style: const TextStyle(fontSize: 19, height: 1.85, color: Color(0xFF252525))),
+                const SizedBox(height: 12),
                 OutlinedButton.icon(
-                  onPressed: () => TaleemiVoice.speak(explanation),
-                  icon: const Icon(Icons.play_circle_outline), label: const Text('اقرأ الشرح بصوت'),
+                  onPressed: () => TaleemiVoice.speak(lesson.reading),
+                  icon: const Icon(Icons.record_voice_over),
+                  label: const Text('اقرأ النص بصوت التطبيق'),
                 ),
               ]),
             ),
-            const SizedBox(height: 18),
-            const Text('نشاط بصري وتفاعلي', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 8),
-            Text('المس البطاقة التي تحمل عنوان درسنا:', style: const TextStyle(fontSize: 16)),
-            const SizedBox(height: 8),
-            ...List.generate(choices.length, (i) => Padding(
-              padding: const EdgeInsets.only(bottom: 9),
-              child: OutlinedButton(
-                style: OutlinedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 12),
-                  backgroundColor: selected == i
-                      ? (checked ? (i == correctIndex ? const Color(0xFFDDF5E5) : const Color(0xFFFFE5DF)) : const Color(0xFFE7F5F1))
-                      : Colors.white,
-                  side: BorderSide(color: selected == i ? const Color(0xFF21A99A) : Colors.black26),
+            const SizedBox(height: 22),
+            const Text('🧠 اختبر فهمك للموضوع', style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 6),
+            const Text('اقرأ السؤال واختر الإجابة الصحيحة. يمكنك الاستماع إلى السؤال أيضاً.'),
+            const SizedBox(height: 12),
+            ...lesson.questions.asMap().entries.map((entry) {
+              final index = entry.key;
+              final q = entry.value;
+              final chosen = answers[index];
+              final answered = chosen != null;
+              final correct = chosen == q.answer;
+              return Card(
+                color: Colors.white,
+                elevation: 0,
+                margin: const EdgeInsets.only(bottom: 14),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Row(children: [
+                      Expanded(child: Text('${index + 1}. ${q.prompt}', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold))),
+                      IconButton(
+                        tooltip: 'استمع إلى السؤال',
+                        onPressed: () => TaleemiVoice.speak(q.prompt),
+                        icon: const Icon(Icons.volume_up, color: Color(0xFF21A99A)),
+                      ),
+                    ]),
+                    const SizedBox(height: 6),
+                    ...q.options.asMap().entries.map((option) => Padding(
+                      padding: const EdgeInsets.only(bottom: 7),
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(12),
+                        onTap: answered ? null : () => setState(() => answers[index] = option.key),
+                        child: Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: answered && option.key == q.answer
+                                ? const Color(0xFFDDF5E5)
+                                : answered && chosen == option.key
+                                    ? const Color(0xFFFFE5DF)
+                                    : chosen == option.key
+                                        ? const Color(0xFFE7F5F1)
+                                        : const Color(0xFFF7F8F7),
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(color: chosen == option.key ? const Color(0xFF21A99A) : Colors.black12),
+                          ),
+                          child: Row(children: [
+                            Text(['أ','ب','ج','د'][option.key], style: const TextStyle(fontWeight: FontWeight.bold)),
+                            const SizedBox(width: 10),
+                            Expanded(child: Text(option.value, style: const TextStyle(fontSize: 16))),
+                            if (answered && option.key == q.answer) const Icon(Icons.check_circle, color: Colors.green),
+                          ]),
+                        ),
+                      ),
+                    )),
+                    if (answered)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: Text(
+                          '${correct ? 'أحسنت! إجابة صحيحة ⭐' : 'حاول مرة أخرى في السؤال القادم.'} ${q.explanation}',
+                          style: TextStyle(color: correct ? Colors.green.shade800 : Colors.deepOrange.shade800, height: 1.5),
+                        ),
+                      ),
+                  ]),
                 ),
-                onPressed: checked ? null : () => setState(() => selected = i),
-                child: Row(children: [
-                  Text(['①','②','③','④'][i], style: const TextStyle(fontSize: 19)),
-                  const SizedBox(width: 10),
-                  Expanded(child: Text(choices[i], textAlign: TextAlign.right)),
+              );
+            }),
+            if (completed) ...[
+              Container(
+                padding: const EdgeInsets.all(18),
+                decoration: BoxDecoration(color: const Color(0xFFE7F5F1), borderRadius: BorderRadius.circular(18)),
+                child: Column(children: [
+                  const Text('اكتمل الاختبار! 🎉', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+                  Text('نتيجتك: $score من ${lesson.questions.length}', style: const TextStyle(fontSize: 20)),
+                  Text(score == lesson.questions.length ? 'ممتاز! أجبت عن كل الأسئلة.' : 'أعد قراءة الموضوع وحاول تحسين نتيجتك.'),
+                  const SizedBox(height: 8),
+                  FilledButton.icon(
+                    onPressed: () => setState(answers.clear),
+                    icon: const Icon(Icons.refresh),
+                    label: const Text('إعادة الاختبار'),
+                  ),
                 ]),
               ),
-            )),
-            FilledButton(
-              onPressed: selected == null ? null : () {
-                if (!checked) {
-                  setState(() => checked = true);
-                  TaleemiVoice.speak(selected == correctIndex ? 'أحسنت، هذا عنوان درسنا' : 'حاول مرة أخرى، استمع إلى عنوان الدرس');
-                } else if (selected == correctIndex) {
-                  Navigator.pop(context);
-                } else {
-                  setState(() { checked = false; selected = null; });
-                }
-              },
-              child: Text(!checked ? 'تحقق من إجابتي' : selected == correctIndex ? 'أنهيت النشاط' : 'أعد المحاولة'),
-            ),
-            if (checked)
-              Padding(
-                padding: const EdgeInsets.only(top: 10),
-                child: Text(selected == correctIndex ? 'أحسنت! ⭐ تذكرت عنوان الدرس.' : 'لا بأس، استمع مرة أخرى ثم حاول.', style: const TextStyle(fontWeight: FontWeight.bold)),
-              ),
-            const SizedBox(height: 16),
+            ],
+            const SizedBox(height: 18),
             Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(color: const Color(0xFFFFF1D9), borderRadius: BorderRadius.circular(16)),
-              child: const Text('ملاحظة للأهل: هذا نشاط تفاعلي تمهيدي مرتبط بعنوان الدرس ورقم صفحته. يجب الرجوع إلى الصفحة الأصلية لتنفيذ نصوص الكتاب وصوره وتمارينه؛ لن ننسب إلى الكتاب شرحاً أو سؤالاً غير موجود فيه.', style: TextStyle(height: 1.5)),
+              child: const Text('ملاحظة: الشرح والأسئلة التعليمية هنا مبسطة ومعدة للمراجعة بحسب موضوع الدرس. ارجع إلى الصفحة الأصلية في الكتاب لمتابعة الصور والأنشطة والنصوص المعتمدة كاملة.', style: TextStyle(height: 1.6)),
             ),
           ],
         ),
