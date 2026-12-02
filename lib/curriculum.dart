@@ -100,8 +100,9 @@ class CurriculumItemPage extends StatelessWidget {
   const CurriculumItemPage({super.key, required this.book, required this.unit, required this.item});
   @override
   Widget build(BuildContext context) {
-    final options = unit.items.take(3).map((e) => e.title).toList();
-    final answer = options.indexOf(item.title);
+    final start = unit.items.indexOf(item);
+    final options = List.generate(3, (i) => unit.items[(start + i) % unit.items.length].title);
+    const answer = 0;
     return Scaffold(
       appBar: AppBar(title: Text(book.title)),
       body: ListView(padding: const EdgeInsets.all(20), children: [
