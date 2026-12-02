@@ -94,40 +94,157 @@ class CurriculumPage extends StatelessWidget {
   );
 }
 
-class CurriculumItemPage extends StatelessWidget {
+class CurriculumItemPage extends StatefulWidget {
   final CurriculumBook book;
   final CurriculumUnit unit;
   final CurriculumItem item;
   const CurriculumItemPage({super.key, required this.book, required this.unit, required this.item});
   @override
+  State<CurriculumItemPage> createState() => _CurriculumItemPageState();
+}
+
+class _CurriculumItemPageState extends State<CurriculumItemPage> {
+  int? selected;
+  bool checked = false;
+  bool get isMath => widget.book.title.contains('رياضيات');
+  bool get isScience => widget.book.title.contains('علوم');
+  bool get isEnglish => widget.book.title.contains('English');
+  bool get isIslamic => widget.book.title.contains('الإسلامية') || widget.book.title.contains('القرآن');
+  String get visual {
+    final t = widget.item.title;
+    if (t.contains('حرف') || t.contains('التهيئة')) return '🔤';
+    if (t.contains('عدد') || t.contains('جمع') || t.contains('طرح') || t.contains('الأعداد')) return '🔢';
+    if (t.contains('نبات') || t.contains('أرض') || t.contains('بيئة')) return '🌱';
+    if (t.contains('حيوان') || t.contains('الكائنات')) return '🐾';
+    if (t.contains('ماء') || t.contains('مائية')) return '💧';
+    if (t.contains('جسم') || t.contains('الحواس')) return '🧍';
+    if (t.contains('صوت') || t.contains('استماع')) return '🎧';
+    if (t.contains('شكل') || t.contains('هندسة')) return '🔺';
+    if (isEnglish) return '🅰️';
+    if (isIslamic) return '🕌';
+    if (isMath) return '🧮';
+    if (isScience) return '🔬';
+    return '📚';
+  }
+
+  List<String> get choices {
+    final others = widget.unit.items
+        .where((x) => x.title != widget.item.title)
+        .map((x) => x.title)
+        .toList();
+    final result = <String>[widget.item.title, ...others.take(3)];
+    while (result.length < 4) {
+      result.addAll(['استمع إلى الدرس مرة أخرى', 'شاهد الصور وتذكر الموضوع']);
+    }
+    return result.take(4).toList();
+  }
+
+  @override
+  void dispose() {
+    TaleemiVoice.stop();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final start = unit.items.indexOf(item);
-    final options = List.generate(3, (i) => unit.items[(start + i) % unit.items.length].title);
-    const answer = 0;
-    return Scaffold(
-      appBar: AppBar(title: Text(book.title)),
-      body: ListView(padding: const EdgeInsets.all(20), children: [
-        Text(unit.title, style: const TextStyle(color: Color(0xFF21A99A), fontWeight: FontWeight.bold)),
-        const SizedBox(height: 8),
-        Text(item.title, style: const TextStyle(fontSize: 23, fontWeight: FontWeight.bold, color: Color(0xFF17324D))),
-        Text('المرجع: صفحة ${item.page} من الكتاب المدرسي', style: const TextStyle(color: Colors.black54)),
-        const SizedBox(height: 18),
-        const Text('نشاط التعلم', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 8),
-        Text('راجع هذا الموضوع في الكتاب، ثم اقرأ عنوانه بصوت واضح وناقشه مع المعلم أو ولي الأمر. نفّذ الأنشطة الموجودة في الصفحة المشار إليها.', style: const TextStyle(fontSize: 17, height: 1.5)),
-        const SizedBox(height: 22),
-        const Text('اختبر تذكرك لموضوع الدرس', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 8),
-        ...options.asMap().entries.map((entry) => Padding(
-          padding: const EdgeInsets.only(bottom: 8),
-          child: OutlinedButton(
-            onPressed: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(entry.key == answer ? 'أحسنت! هذا عنوان الدرس الصحيح.' : 'راجع عنوان الدرس في الكتاب ثم حاول مرة أخرى.'))),
-            child: Text(entry.value),
-          ),
-        )),
-        const SizedBox(height: 8),
-        const Text('تنبيه: هذا فهرس دروس مرتبط بصفحات الكتب، وليس بديلاً عن نصوص وأنشطة الكتاب الأصلية.', style: TextStyle(color: Colors.black54)),
-      ]),
+    final explanation = 'درسنا اليوم هو: ${widget.item.title}. نحن نتعلم هذا الموضوع ضمن ${widget.unit.title}. افتح الكتاب المدرسي عند الصفحة ${widget.item.page}، وشاهد الصور والأنشطة، ثم أجب عن سؤال التذكر.';
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Scaffold(
+        appBar: AppBar(title: Text(widget.book.title)),
+        body: ListView(
+          padding: const EdgeInsets.all(20),
+          children: [
+            Text(widget.unit.title, style: const TextStyle(color: Color(0xFF21A99A), fontWeight: FontWeight.bold)),
+            const SizedBox(height: 8),
+            Text(widget.item.title, style: const TextStyle(fontSize: 25, fontWeight: FontWeight.bold, color: Color(0xFF17324D))),
+            Text('المرجع: صفحة ${widget.item.page} من الكتاب المدرسي', style: const TextStyle(color: Colors.black54)),
+            const SizedBox(height: 18),
+            Container(
+              padding: const EdgeInsets.all(22),
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(colors: [Color(0xFFE7F5F1), Color(0xFFFFF1D9)]),
+                borderRadius: BorderRadius.circular(26),
+              ),
+              child: Column(children: [
+                Text(visual, style: const TextStyle(fontSize: 82)),
+                const SizedBox(height: 10),
+                Text(widget.item.title, textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Color(0xFF17324D))),
+                const SizedBox(height: 8),
+                const Text('شاهد الرمز، المسه، واستمع إلى اسم الدرس', textAlign: TextAlign.center),
+                const SizedBox(height: 12),
+                FilledButton.icon(
+                  onPressed: () => TaleemiVoice.speak('${widget.item.title}. صفحة ${widget.item.page}. ${widget.unit.title}'),
+                  icon: const Icon(Icons.volume_up_rounded), label: const Text('استمع إلى الدرس'),
+                ),
+              ]),
+            ),
+            const SizedBox(height: 18),
+            const Text('اقرأ وتعلّم', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 8),
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18)),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(explanation, style: const TextStyle(fontSize: 18, height: 1.7)),
+                const SizedBox(height: 10),
+                OutlinedButton.icon(
+                  onPressed: () => TaleemiVoice.speak(explanation),
+                  icon: const Icon(Icons.play_circle_outline), label: const Text('اقرأ الشرح بصوت'),
+                ),
+              ]),
+            ),
+            const SizedBox(height: 18),
+            const Text('نشاط بصري وتفاعلي', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 8),
+            Text('المس البطاقة التي تحمل عنوان درسنا:', style: const TextStyle(fontSize: 16)),
+            const SizedBox(height: 8),
+            ...List.generate(choices.length, (i) => Padding(
+              padding: const EdgeInsets.only(bottom: 9),
+              child: OutlinedButton(
+                style: OutlinedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 12),
+                  backgroundColor: selected == i
+                      ? (checked ? (i == 0 ? const Color(0xFFDDF5E5) : const Color(0xFFFFE5DF)) : const Color(0xFFE7F5F1))
+                      : Colors.white,
+                  side: BorderSide(color: selected == i ? const Color(0xFF21A99A) : Colors.black26),
+                ),
+                onPressed: checked ? null : () => setState(() => selected = i),
+                child: Row(children: [
+                  Text(['①','②','③','④'][i], style: const TextStyle(fontSize: 19)),
+                  const SizedBox(width: 10),
+                  Expanded(child: Text(choices[i], textAlign: TextAlign.right)),
+                ]),
+              ),
+            )),
+            FilledButton(
+              onPressed: selected == null ? null : () {
+                if (!checked) {
+                  setState(() => checked = true);
+                  TaleemiVoice.speak(selected == 0 ? 'أحسنت، هذا عنوان درسنا' : 'حاول مرة أخرى، استمع إلى عنوان الدرس');
+                } else if (selected == 0) {
+                  Navigator.pop(context);
+                } else {
+                  setState(() { checked = false; selected = null; });
+                }
+              },
+              child: Text(!checked ? 'تحقق من إجابتي' : selected == 0 ? 'أنهيت النشاط' : 'أعد المحاولة'),
+            ),
+            if (checked)
+              Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: Text(selected == 0 ? 'أحسنت! ⭐ تذكرت عنوان الدرس.' : 'لا بأس، استمع مرة أخرى ثم حاول.', style: const TextStyle(fontWeight: FontWeight.bold)),
+              ),
+            const SizedBox(height: 16),
+            Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(color: const Color(0xFFFFF1D9), borderRadius: BorderRadius.circular(16)),
+              child: const Text('ملاحظة للأهل: هذا نشاط تفاعلي تمهيدي مرتبط بعنوان الدرس ورقم صفحته. يجب الرجوع إلى الصفحة الأصلية لتنفيذ نصوص الكتاب وصوره وتمارينه؛ لن ننسب إلى الكتاب شرحاً أو سؤالاً غير موجود فيه.', style: TextStyle(height: 1.5)),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
